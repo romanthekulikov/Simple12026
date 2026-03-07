@@ -6,7 +6,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.main.databinding.ItemUserBinding
 import com.example.main.domain.User
 
-class UserAdapter(private val userList: List<User>) : RecyclerView.Adapter<UserAdapter.UserViewHolder>() {
+class UserAdapter(val userList: MutableList<User>, private val listener: OnClickListener) : RecyclerView.Adapter<UserAdapter.UserViewHolder>() {
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
@@ -25,8 +25,16 @@ class UserAdapter(private val userList: List<User>) : RecyclerView.Adapter<UserA
 
     inner class UserViewHolder(private val binding: ItemUserBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(item: User) {
+            binding.root.setOnLongClickListener {
+                listener.deleteUser(bindingAdapterPosition)
+                true
+            }
             binding.textUserId.text = item.id.toString()
             binding.textUserName.text = item.name
         }
+    }
+
+    interface OnClickListener {
+        fun deleteUser(position: Int)
     }
 }
