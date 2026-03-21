@@ -1,7 +1,8 @@
-package com.example.main.data
+package com.example.main.data.repositories
 
-import com.example.main.domain.User
-import com.example.main.domain.UserRepository
+import com.example.main.data.models.UserImpl
+import com.example.main.domain.entities.User
+import com.example.main.domain.repositories.UserRepository
 
 class UserRepositoryImpl : UserRepository {
     override fun getUserList(): List<User> = listOf(

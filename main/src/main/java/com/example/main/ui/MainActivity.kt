@@ -5,11 +5,15 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.main.databinding.ActivityMainBinding
-import com.example.main.ui.adapters.UserAdapter
+import com.example.main.ui.adapters.CocktailAdapter
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
-class MainActivity : AppCompatActivity(), UserAdapter.OnClickListener {
+class MainActivity : AppCompatActivity() {
     private var binding: ActivityMainBinding? = null
-    private var adapter: UserAdapter? = null
+    private var adapter: CocktailAdapter? = null
     private var mainViewModel: MainViewModel? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -19,17 +23,16 @@ class MainActivity : AppCompatActivity(), UserAdapter.OnClickListener {
 
         mainViewModel = ViewModelProvider(this, MainViewModelFactory())[MainViewModel::class.java]
 
-        val userList = mainViewModel?.getUserList() ?: emptyList()
         val layoutManager = LinearLayoutManager(this)
-        val adapter = UserAdapter(userList.toMutableList(), this)
-        this.adapter = adapter
-        binding?.listUser?.layoutManager = layoutManager
-        binding?.listUser?.adapter = adapter
-    }
 
-    override fun deleteUser(position: Int) {
-        mainViewModel?.removeUser(position)
-        adapter?.userList?.removeAt(position)
-        adapter?.notifyItemRemoved(position)
+        CoroutineScope(Dispatchers.IO).launch {
+            val adapter = CocktailAdapter(mainViewModel?.getCocktailList() ?: emptyList())
+            withContext(Dispatchers.Main) {
+                this@MainActivity.adapter = adapter
+                binding?.listUser?.layoutManager = layoutManager
+                binding?.listUser?.adapter = adapter
+            }
+        }
+
     }
 }

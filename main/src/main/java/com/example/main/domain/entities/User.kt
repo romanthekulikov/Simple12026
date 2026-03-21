@@ -1,4 +1,4 @@
-package com.example.main.domain
+package com.example.main.domain.entities
 
 interface User {
     val id: Int

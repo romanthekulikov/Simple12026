@@ -2,30 +2,15 @@ package com.example.main.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.example.main.data.GetUserListUseCase
-import com.example.main.data.GetUserListUseCaseImpl
-import com.example.main.domain.User
+import com.example.main.data.use_cases.GetCocktailListUseCase
+import com.example.main.data.use_cases.impl.GetCocktailListUseCaseImpl
+import com.example.main.domain.entities.Drink
 
 class MainViewModel : ViewModel() {
-    private val getUserListUseCase: GetUserListUseCase = GetUserListUseCaseImpl()
-    private var userList = listOf<User>()
-    private var listChanged = false
+    private val getCocktailListUseCase: GetCocktailListUseCase = GetCocktailListUseCaseImpl()
 
-    fun getUserList(): List<User> {
-        if (!listChanged) {
-            reloadUserList()
-        }
-        return userList
-    }
-
-    fun removeUser(userPosition: Int) {
-        listChanged = true
-        userList = userList.minus(userList[userPosition])
-    }
-
-    fun reloadUserList() {
-        userList = getUserListUseCase()
-        listChanged = false
+    suspend fun getCocktailList(): List<Drink> {
+        return getCocktailListUseCase()
     }
 }
 
