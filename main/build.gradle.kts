@@ -42,9 +42,13 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 
-    implementation(libs.retrofit)
-    implementation(libs.converter.gson)
+    // Dagger 2
+    implementation("com.google.dagger:dagger:2.57.2")
+    kapt("com.google.dagger:dagger-compiler:2.57.2")
 
-    implementation("com.github.bumptech.glide:glide:5.0.5")
+    implementation("com.squareup.retrofit2:retrofit:3.0.0")
+    implementation("com.squareup.retrofit2:converter-gson:3.0.0")
+
+    implementation(libs.glide)
     kapt("com.github.bumptech.glide:compiler:5.0.5")
 }

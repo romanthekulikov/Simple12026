@@ -8,6 +8,7 @@ import com.example.main.databinding.ItemCocktailBinding
 import com.example.main.domain.entities.Drink
 
 class CocktailAdapter(private val cocktailList: List<Drink>) : RecyclerView.Adapter<CocktailAdapter.CocktailViewHolder>() {
+
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
